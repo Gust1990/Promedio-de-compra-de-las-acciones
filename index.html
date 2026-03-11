@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Promedio de Acciones</title>
+    <style>
+        /* Estilos visuales para la calculadora */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f0f2f5; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container { 
+            width: 100%;
+            max-width: 450px; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1); 
+        }
+        h2 { 
+            color: #1a202c; 
+            text-align: center; 
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+        .input-group { 
+            margin-bottom: 15px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        label { 
+            font-size: 14px;
+            color: #4a5568; 
+            font-weight: 600; 
+        }
+        input { 
+            width: 120px; 
+            padding: 10px; 
+            border: 1px solid #cbd5e0; 
+            border-radius: 6px; 
+            font-size: 14px;
+            text-align: right;
+        }
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            background-color: #3182ce; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            font-size: 16px; 
+            font-weight: bold;
+            cursor: pointer; 
+            transition: background-color 0.3s;
+            margin-top: 15px;
+        }
+        button:hover { 
+            background-color: #2b6cb0; 
+        }
+        .result { 
+            margin-top: 25px; 
+            padding: 20px; 
+            background-color: #ebf8ff; 
+            border-radius: 8px; 
+            border-left: 4px solid #3182ce;
+        }
+        .result p { 
+            margin: 10px 0; 
+            font-size: 15px; 
+            color: #2d3748;
+            display: flex;
+            justify-content: space-between;
+        }
+        .highlight { 
+            font-weight: bold; 
+            color: #2b6cb0; 
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Calculadora de Promedio</h2>
+
+        <div class="input-group">
+            <label>Acciones (Compra 1):</label>
+            <input type="number" id="cant1" value="1858">
+        </div>
+        <div class="input-group">
+            <label>Precio ($):</label>
+            <input type="number" id="precio1" value="7900">
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;">
+
+        <div class="input-group">
+            <label>Acciones (Compra 2):</label>
+            <input type="number" id="cant2" value="2548">
+        </div>
+        <div class="input-group">
+            <label>Precio ($):</label>
+            <input type="number" id="precio2" value="7567">
+        </div>
+
+        <button onclick="calcularPromedio()">Actualizar Cálculo</button>
+
+        <div class="result" id="resultado" style="display: none;">
+            <p>Total de Acciones: <span id="resTotal" class="highlight"></span></p>
+            <p>Inversión Total: <span id="resInversion" class="highlight"></span></p>
+            <p>Promedio de Compra: <span id="resPromedio" class="highlight"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Lógica matemática para procesar los datos
+        function calcularPromedio() {
+            // 1. Obtener los valores ingresados en los campos de texto
+            let cant1 = parseFloat(document.getElementById('cant1').value) || 0;
+            let precio1 = parseFloat(document.getElementById('precio1').value) || 0;
+            let cant2 = parseFloat(document.getElementById('cant2').value) || 0;
+            let precio2 = parseFloat(document.getElementById('precio2').value) || 0;
+
+            // 2. Realizar los cálculos
+            let inversion1 = cant1 * precio1;
+            let inversion2 = cant2 * precio2;
+
+            let totalAcciones = cant1 + cant2;
+            let inversionTotal = inversion1 + inversion2;
+            let precioPromedio = totalAcciones > 0 ? (inversionTotal / totalAcciones) : 0;
+
+            // 3. Formatear los números y enviarlos a la pantalla
+            document.getElementById('resTotal').innerText = totalAcciones.toLocaleString('es-AR');
+            document.getElementById('resInversion').innerText = "$" + inversionTotal.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resPromedio').innerText = "$" + precioPromedio.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+            // 4. Hacer visible el cuadro de resultados
+            document.getElementById('resultado').style.display = 'block';
+        }
+
+        // Ejecutar la función automáticamente al abrir el archivo
+        window.onload = calcularPromedio;
+    </script>
+
+</body>
+</html>
